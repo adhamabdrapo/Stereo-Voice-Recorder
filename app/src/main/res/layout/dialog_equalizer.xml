@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/background_round">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Audio Equalizer &amp; Boost"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Enable Equalizer"
+            android:textSize="16sp"
+            android:textColor="@color/black"
+            android:textStyle="bold"/>
+        <Switch
+            android:id="@+id/switchEqEnabled"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            tools:ignore="UseSwitchCompatOrMaterialXml" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Volume Boost (Loudness)"
+        android:textSize="14sp"
+        android:textColor="@color/black"
+        android:textStyle="bold"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+        <SeekBar
+            android:id="@+id/seekBarBoost"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="20"
+            android:progress="0"/>
+        <TextView
+            android:id="@+id/tvBoostValue"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"
+            android:text="+0 dB"
+            android:textSize="14sp"
+            android:textColor="@color/black"
+            android:gravity="end"/>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Presets"
+        android:textSize="14sp"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginBottom="16dp">
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupPresets"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleSelection="true">
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipVoice"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Voice 🎙️"/>
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipBass"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bass 🎸"/>
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTreble"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Treble 🔔"/>
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipRock"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rock 🎸"/>
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipPop"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pop 🎵"/>
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFlat"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Flat ⚖️"/>
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="5-Band Equalizer"
+        android:textSize="14sp"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Band 0: 60Hz -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="60Hz" android:textSize="12sp" android:textColor="@color/black"/>
+        <SeekBar android:id="@+id/seekBarBand0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="20" android:progress="10"/>
+        <TextView android:id="@+id/tvBand0Val" android:layout_width="45dp" android:layout_height="wrap_content" android:text="+0 dB" android:textSize="12sp" android:textColor="@color/black" android:gravity="end"/>
+    </LinearLayout>
+
+    <!-- Band 1: 230Hz -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="230Hz" android:textSize="12sp" android:textColor="@color/black"/>
+        <SeekBar android:id="@+id/seekBarBand1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="20" android:progress="10"/>
+        <TextView android:id="@+id/tvBand1Val" android:layout_width="45dp" android:layout_height="wrap_content" android:text="+0 dB" android:textSize="12sp" android:textColor="@color/black" android:gravity="end"/>
+    </LinearLayout>
+
+    <!-- Band 2: 910Hz -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="910Hz" android:textSize="12sp" android:textColor="@color/black"/>
+        <SeekBar android:id="@+id/seekBarBand2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="20" android:progress="10"/>
+        <TextView android:id="@+id/tvBand2Val" android:layout_width="45dp" android:layout_height="wrap_content" android:text="+0 dB" android:textSize="12sp" android:textColor="@color/black" android:gravity="end"/>
+    </LinearLayout>
+
+    <!-- Band 3: 3.6kHz -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="3.6kHz" android:textSize="12sp" android:textColor="@color/black"/>
+        <SeekBar android:id="@+id/seekBarBand3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="20" android:progress="10"/>
+        <TextView android:id="@+id/tvBand3Val" android:layout_width="45dp" android:layout_height="wrap_content" android:text="+0 dB" android:textSize="12sp" android:textColor="@color/black" android:gravity="end"/>
+    </LinearLayout>
+
+    <!-- Band 4: 14kHz -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+        <TextView android:layout_width="60dp" android:layout_height="wrap_content" android:text="14kHz" android:textSize="12sp" android:textColor="@color/black"/>
+        <SeekBar android:id="@+id/seekBarBand4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="20" android:progress="10"/>
+        <TextView android:id="@+id/tvBand4Val" android:layout_width="45dp" android:layout_height="wrap_content" android:text="+0 dB" android:textSize="12sp" android:textColor="@color/black" android:gravity="end"/>
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCloseEq"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Close"
+        android:backgroundTint="@color/strokeColor"
+        android:textColor="@color/white"
+        app:cornerRadius="26dp"/>
+
+</LinearLayout>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Stereo Recorder</string>
+    <string name="name">Recording in progress</string>
+    <string name="channel_description">Your audio is being recorded.</string>
+
+    <string name="bannerid">ca-app-pub-4394221988524427/9685479097</string>
+    <string name="interstitialid">ca-app-pub-4394221988524427/9685479097</string>
+    <string name="appopenid">Your audio is being recorded.</string>
+
+
+</resources>

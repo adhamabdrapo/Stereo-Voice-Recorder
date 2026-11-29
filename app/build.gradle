@@ -1,0 +1,93 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("com.google.devtools.ksp")
+}
+
+android {
+    namespace = "com.revapps.stereorecorder"
+    compileSdk = 36
+    buildFeatures {
+        buildConfig = true
+    }
+
+    defaultConfig {
+        applicationId = "com.revapps.stereorecorder"
+        minSdk = 24
+        targetSdk = 36
+        versionCode = 20
+        versionName = "1.1"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        resourceConfigurations += ["en"]
+
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles(
+                    getDefaultProguardFile("proguard-android-optimize.txt"),
+                    "proguard-rules.pro"
+            )
+        }   
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    kotlinOptions {
+        jvmTarget = "21"
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
+
+dependencies {
+    // implementation("io.github.gautamchibde:audiovisualizer:2.2.5") // Removed unused dependency to reduce APK size
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.1.0")
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.constraintlayout:constraintlayout:2.2.0")
+    implementation 'com.google.android.gms:play-services-ads:23.0.0'
+    implementation 'com.android.billingclient:billing:8.0.0'
+    implementation 'com.android.billingclient:billing-ktx:8.0.0'
+
+    // Room dependencies
+    implementation("androidx.room:room-runtime:2.6.1")
+    ksp("androidx.room:room-compiler:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    implementation "androidx.lifecycle:lifecycle-process:2.6.2"
+
+    // LAME MP3 encoder (TAndroidLame from JitPack)
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.6.2"
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+}
+
+// Satisfy Android Studio Make Project / Build tasks under Gradle 9+
+tasks.register("unitTestClasses")
+tasks.register("androidTestClasses")
+
+afterEvaluate {
+    def unitTestTask = tasks.findByName("compileDebugUnitTestSources")
+    if (unitTestTask != null) {
+        tasks.named("unitTestClasses").configure { dependsOn(unitTestTask) }
+    }
+    def androidTestTask = tasks.findByName("compileDebugAndroidTestSources")
+    if (androidTestTask != null) {
+        tasks.named("androidTestClasses").configure { dependsOn(androidTestTask) }
+    }
+}

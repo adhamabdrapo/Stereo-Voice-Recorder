@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="@drawable/background_round">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <ImageButton
+                android:id="@+id/backButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close"
+                app:tint="@color/black" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Recording Settings"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Section 1: Audio Format -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Audio Format"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Choose your preferred recording file format"
+            android:textSize="12sp"
+            android:textColor="@color/grayDark"
+            android:layout_marginBottom="8dp" />
+
+        <RadioGroup
+            android:id="@+id/rgFormat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/rbM4a"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="M4A (AAC) - High quality, small file size (Default)"
+                android:textColor="@color/black"
+                android:checked="true"
+                android:paddingVertical="4dp" />
+
+            <RadioButton
+                android:id="@+id/rbWav"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="WAV (PCM) - Lossless studio sound + Direct dB Boost"
+                android:textColor="@color/black"
+                android:paddingVertical="4dp" />
+
+            <RadioButton
+                android:id="@+id/rbMp3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="MP3 - Universal compatibility + Direct dB Boost"
+                android:textColor="@color/black"
+                android:paddingVertical="4dp" />
+
+            <RadioButton
+                android:id="@+id/rb3gp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="3GP - Voice standard"
+                android:textColor="@color/black"
+                android:paddingVertical="4dp" />
+        </RadioGroup>
+
+        <!-- Section 2: Mic Gain / Volume Boost in dB -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/btn_neighbor_background"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Mic Recording Gain (dB)"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black" />
+
+                <TextView
+                    android:id="@+id/tvGainDbValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+0 dB (Normal)"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/strokeColor" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Amplifies quiet speech and distant lectures (best with WAV)"
+                android:textSize="12sp"
+                android:textColor="@color/grayDark"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="8dp" />
+
+            <SeekBar
+                android:id="@+id/seekBarGainDb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="18"
+                android:progress="0"
+                android:progressTint="@color/strokeColor"
+                android:thumbTint="@color/strokeColor" />
+        </LinearLayout>
+
+        <!-- Section 3: Sample Rate -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sample Rate (Hz)"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="4dp" />
+
+        <RadioGroup
+            android:id="@+id/rgSampleRate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/rb44100"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="44.1 kHz (CD)"
+                android:textColor="@color/black"
+                android:checked="true"
+                android:layout_marginEnd="24dp" />
+
+            <RadioButton
+                android:id="@+id/rb48000"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="48.0 kHz (Studio)"
+                android:textColor="@color/black" />
+        </RadioGroup>
+
+        <!-- Section 4: Bit Rate -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bit Rate (for M4A / 3GP)"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="4dp" />
+
+        <RadioGroup
+            android:id="@+id/rgBitRate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <RadioButton
+                android:id="@+id/rb128k"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="128 kbps"
+                android:textColor="@color/black"
+                android:checked="true"
+                android:layout_marginEnd="16dp" />
+
+            <RadioButton
+                android:id="@+id/rb192k"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="192 kbps"
+                android:textColor="@color/black"
+                android:layout_marginEnd="16dp" />
+
+            <RadioButton
+                android:id="@+id/rb256k"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="256 kbps"
+                android:textColor="@color/black" />
+        </RadioGroup>
+
+        <!-- Save Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/saveSettingsButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Save Settings"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/strokeColor"
+            app:cornerRadius="26dp" />
+
+    </LinearLayout>
+</ScrollView>

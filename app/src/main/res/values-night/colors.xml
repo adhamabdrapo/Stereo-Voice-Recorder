@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="control_bar_background">#1E1E1E</color>
+    <color name="support_button_bg">#2C2C2E</color>
+    <color name="support_button_stroke">#3E3E42</color>
+    <color name="support_button_text">#E0E0E0</color>
+    <color name="popup_background">#121212</color>
+</resources>
