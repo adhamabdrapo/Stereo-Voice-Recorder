@@ -13,3 +13,14 @@
 .externalNativeBuild
 .cxx
 local.properties
+*.apk
+*.aab
+*.dm
+*.log
+build_error.txt
+out.txt
+output-metadata.json
+.kotlin/
+.idea/
+app/debug/
+app/release/
